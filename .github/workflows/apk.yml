@@ -8,6 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o mon-lecteur-iptv.zip
+      - run: printf 'window.CLE="%s";' "$TMDB_KEY" > app/src/main/assets/cle.js
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
